@@ -39,6 +39,8 @@ This is a curated release of the cross-site study. Full input catalogues and sca
 
 ## Citation and reuse
 
-Saikia, Rishi (2026). *Recovering Indus sign order across two sites*. Indus Sign Studies, note 01, version 1.0.0. [Versioned source](https://github.com/rishisaikia/indus-script-research/tree/v1.0.0).
+Saikia, R. (2026). *Recovering Indus sign order across two sites* (Version 1.0.0). Zenodo. [https://doi.org/10.5281/zenodo.25281575](https://doi.org/10.5281/zenodo.25281575)
+
+[Versioned source and results](https://github.com/rishisaikia/indus-script-research/tree/v1.0.0)
 
 [Licence terms](LICENSE) cover the original note and figures under CC BY 4.0 and code under MIT. Third-party materials retain their own terms.
