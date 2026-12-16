@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering Indus sign order across two sites · Indus Sign Studies</title>
+<meta name="description" content="What can inscriptions from Mohenjo-daro tell us about the order of signs at Harappa? Explore a nine-sign example, the failures and the code.">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="mark.svg">
+<script src="study.js" defer></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="33" height="33">Indus Sign Studies</a>
+<nav><a href="#results">Findings</a><a href="#method">Method</a><a href="https://github.com/rishisaikia/indus-script-research">GitHub ↗</a></nav></header>
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow">Research note 01 <span> / </span> 16 Dec 2026</div>
+<h1>Nine signs,<br><em>shuffled.</em></h1>
+<p>Can inscriptions from Mohenjo-daro put a line from Harappa back in order?</p>
+<a class="cta" href="indus-sign-order.pdf">Read the paper <span>PDF ↗</span></a>
+</div>
+<section class="panel" aria-label="Interactive sign ordering">
+<div class="label"><b>Harappa · H-39</b><span>Interactive figure</span></div>
+<div class="mini">Input · Sign codes in numerical order</div>
+<div id="map"></div>
+<div class="mini">Output · Model’s best order</div>
+<div class="switch"><button aria-pressed="true" data-mode="soft">Weighted pairs</button><button aria-pressed="false" data-mode="hard">Observed pairs only</button></div>
+<div id="response" role="status"></div>
+<noscript>Enable JavaScript for this figure. The paper includes both orders.</noscript>
+</section>
+</div>
+<section class="wrap essay" id="example">
+<aside><b>01 / The puzzle</b><small>Rishi Saikia<br>Independent research<br>Exploratory study</small></aside>
+<article><h2>Two seals share five signs.</h2>
+<p>The model knew which nine signs were on seal H-39. It had to choose their order. Of 362,880 arrangements, the one it ranked first matched the catalogue exactly.</p>
+<p>There’s a clue on a seal found at the other site. Read the two lines in the order stored in the ICIT-derived transcription. Each number identifies a sign. The highlighted run is identical.</p>
+<figure class="comparison">
+<div><b>H-39</b><span>740 390 590 231 <mark>240 235 745 060 920</mark></span></div>
+<div><b>M-671</b><span>740 690 435 255 <mark>240 235 745 060 920</mark></span></div>
+<figcaption>Harappa, Vats 104 &nbsp; / &nbsp; Mohenjo-daro, Marshall 21</figcaption>
+</figure>
+<p>Remove M-671 alone and the model still recovers H-39. Remove every training line that shares four or more of its signs in any order and it fails. How much do familiar groups help across the rest of the sample?</p></article>
+</section>
+<section id="results" class="wrap essay"><aside><b>02 / Findings</b><small>Two sites<br>Two overlapping catalogues</small></aside>
+<article><h2>Fifteen exact matches in fifty.</h2>
+<p>In the first comparison, the model recovered ten of 28 seven-sign lines, two of seven eight-sign lines and three of nine nine-sign lines. It missed all six longer lines. Choose a target below to see how the result changes.</p>
+<div class="chart"><label for="target">Transcription and target</label><select id="target">
+<option>ICIT-derived · Harappa</option><option>ICIT-derived · Mohenjo-daro</option>
+<option>Mahadevan · Harappa</option><option>Mahadevan · Mohenjo-daro</option></select>
+<div id="bars" aria-live="polite"></div>
+<small>Each bar shows the proportion of target lines recovered exactly. The other city supplies the training data.</small></div>
+<p>Each shuffle preserved how often every sign occurred at each position for a given length. When the shuffles kept adjacent pairs together from the first position, the reverse result was less unusual. In the ICIT-derived transcription, 98 of 999 trials recovered at least 17 Mohenjo-daro lines.</p>
+<p>Dropping every training line with three or more target signs reduced the Harappa score from 15 to three. That also removed useful pairs. We cannot tell exactly how much of the result came from longer groups.</p></article></section>
+<section id="method" class="wrap essay"><aside><b>03 / Method</b><small>Version 1.0.0<br>AI-assisted analysis and writing<br>Not peer reviewed</small></aside>
+<article><h2>What the model knew</h2>
+<p>I used distinct complete lines of seven to eleven different signs. I excluded any whose full inventory appeared together in a continuous stretch at another named site, even in a different order. A simple Markov model learned how often signs followed each other and which signs appeared at either end. Ties counted as misses.</p>
+<p>The length range came from earlier exploration. The two catalogues describe many of the same objects. Different findspots alone cannot establish independent manufacture. Recovering the order gives no translation.</p>
+<p>The next test would keep familiar groups intact and ask whether the model can arrange them on genuinely unseen lines. I welcome criticism and suggestions for a blind comparison.</p>
+<div class="links">
+<a href="indus-sign-order.pdf">Research note <span>PDF ↗</span></a>
+<a href="https://github.com/rishisaikia/indus-script-research/blob/v1.0.0/results/cases.csv">All 391 cases, including misses <span>CSV ↗</span></a>
+<a href="https://github.com/rishisaikia/indus-script-research/tree/v1.0.0">Code, sources and reproduction guide <span>GitHub ↗</span></a>
+<a href="https://github.com/rishisaikia/indus-script-research/issues">Discuss the study <span>Issues ↗</span></a>
+</div>
+</article></section>
+</main>
+<footer class="wrap"><span>Rishi Saikia · 2026</span><a href="https://creativecommons.org/licenses/by/4.0/">Research note · CC BY 4.0</a></footer>
+</body></html>

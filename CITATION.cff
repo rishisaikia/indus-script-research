@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this release and the source catalogues for any analysis based on them."
+title: "Recovering Indus sign order across two sites"
+authors:
+  - family-names: Saikia
+    given-names: Rishi
+version: "1.0.0"
+date-released: 2026-12-16
+repository-code: "https://github.com/rishisaikia/indus-script-research"
+url: "https://rishisaikia.github.io/indus-script-research/"
+type: software
+license: MIT
